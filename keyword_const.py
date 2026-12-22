@@ -3,6 +3,8 @@
 identify the computer science concepts in the text.
 """
 
+__all__ = ["US_CITIES", "INTERNATIONAL_CITIES", "COMPUTER_SCIENCE_TERMS"]
+
 # create a list of job titles and cities to iterate over
 US_CITIES = sorted(
     [

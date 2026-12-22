@@ -1,3 +1,5 @@
+"""Summarize job listings from the saved Python Developer dataset."""
+
 from parse_data import get_raw_data, write_all_occurrences
 
 

@@ -4,20 +4,27 @@ on: [push]
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04 has setup-python builds for the full matrix, including 3.8 and 3.9.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
-        python-version: ["3.8", "3.9", "3.10"]
+        python-version: ["3.8", "3.9", "3.10", "3.11"]
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v3
-      with:
-        python-version: ${{ matrix.python-version }}
-    - name: Install dependencies
-      run: |
-        python -m pip install --upgrade pip
-        pip install pylint
-    - name: Analysing the code with pylint
-      run: |
-        pylint $(git ls-files '*.py')
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run offline tests on Python ${{ matrix.python-version }}
+        run: |
+          python -m pip install -r requirements.txt
+          python -m unittest discover
+
+      # Use the same linter for every target. Pylint 4.2 requires Python 3.11.
+      - uses: actions/setup-python@v7
+        if: matrix.python-version != '3.11'
+        with:
+          python-version: "3.11"
+      - name: Lint for Python ${{ matrix.python-version }}
+        run: |
+          python -m pip install -r requirements.txt pylint==4.2.1
+          python -m pylint --py-version="${{ matrix.python-version }}" $(git ls-files '*.py')
