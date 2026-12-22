@@ -1,11 +1,28 @@
 """parse_data.py is meant for parsing raw data that has already been scraped using the google_jobs_scraper.py script."""
 
+from __future__ import annotations
+
 import collections
 import json
 import logging
 
 from tqdm import tqdm
 from keyword_const import COMPUTER_SCIENCE_TERMS
+
+__all__ = [
+    "get_raw_data",
+    "write_data",
+    "strip_non_computer_word",
+    "get_occurrences",
+    "get_keywords",
+    "job_title_keywords",
+    "employer_keywords",
+    "all_job_title_occurrences",
+    "all_employer_keyword_occurrences",
+    "all_job_title_keyword_occurrences",
+    "all_employer_occurrences",
+    "write_all_occurrences",
+]
 
 logging.basicConfig()
 

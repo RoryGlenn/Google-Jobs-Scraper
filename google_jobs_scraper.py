@@ -36,6 +36,7 @@ import time
 from urllib.parse import quote
 
 from playwright.async_api import Locator, Page, Playwright, async_playwright
+from playwright.async_api import TimeoutError as PlaywrightTimeoutError
 from tqdm import tqdm
 
 from keyword_const import US_CITIES
@@ -150,7 +151,7 @@ async def parse_listing_page(page: Page) -> None:
 
     try:
         await page.wait_for_selector(xpath_jobs_tabs)
-    except Exception as e:
+    except PlaywrightTimeoutError as e:
         # Playwright Timeout error can occur when no jobs are found in the search
         logger.debug(e)
         return
