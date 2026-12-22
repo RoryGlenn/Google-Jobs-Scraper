@@ -1,25 +1,44 @@
-# Google Jobs Scraper using Playwright Python
+# Google Jobs Scraper
 
-Step 1: cd into the playwright_python directory.
+This Python script searches for a job term across the US cities listed in
+[`keyword_const.py`](keyword_const.py) and saves job listings as JSON under
+`output/` in the current directory. It uses Playwright with headless Firefox.
 
-Step 2: Create virtual environment
+## Setup
 
-    python -m venv venv
-    
-    .\venv\scripts\Activate.ps1
+Clone the repository and run the following commands from its root. The examples
+use Python 3.11 on macOS or Linux.
 
-Step 3: Install the requirements.txt using
+```sh
+git clone https://github.com/RoryGlenn/Google-Jobs-Scraper.git
+cd Google-Jobs-Scraper
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python google_jobs_scraper.py --help
+python -m playwright install firefox
+```
 
-     pip install -r requirements.txt
+On Windows, create the environment with `py -3.11 -m venv .venv` and activate
+it with `.\.venv\Scripts\Activate.ps1` in PowerShell. Run the same Python
+commands after activation.
 
-Step 4: Install the necessary browsers required for playwright
+## Search
 
-    playwright install firefox
+Pass one quoted job term. The script adds a city to each query. A second
+location argument is not supported.
 
-Step 5: Run the scraper code using
+```sh
+python google_jobs_scraper.py "Backend engineer"
+```
 
-     python .\googlejobs_scraper.py "Backend engineer" "Singapore"
+To limit scrolling to five iterations per city, use the optional integer
+`--max_scroll`. The default limit is 100.
 
-- Modify max scroll:
+```sh
+python google_jobs_scraper.py "Backend engineer" --max_scroll 5
+```
 
-    python .\googlejobs_scraper.py "Backend engineer" "Singapore" --max_scroll=200
+Both examples iterate over the full city list. Use `--help` to inspect the
+arguments without starting a search. Live results depend on the availability
+and layout of the external jobs page.
